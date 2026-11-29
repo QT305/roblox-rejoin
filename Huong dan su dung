@@ -1,0 +1,222 @@
+Hướng dẫn sử dụng Rejoin
+Tự động rejoin Roblox trên Android (Termux) — nhiều tài khoản cùng lúc. Áp dụng cho bản VIP và bản LITE.
+1. Rejoin làm được gì
+Rejoin chạy trong Termux, theo dõi từng tài khoản Roblox trên máy. Nếu tài khoản bị văng, offline hoặc đứng sai map, tool tự đóng app đó và mở lại đúng game (hoặc đúng server riêng) mà bạn đã cài. Bạn có thể chạy nhiều app Roblox cùng lúc, mỗi app một tài khoản.
+2. Chuẩn bị
+• Máy Android đã root. Tool đọc cookie, đóng và mở app Roblox qua quyền root. Kiểm tra bằng lệnh su -c id trong Termux.
+• Cài Termux và có mạng.
+• Cài Roblox (hoặc bản clone) và mở app ít nhất một lần, đăng nhập tài khoản.
+• Muốn tự chạy lại sau khi khởi động lại máy: cài thêm Termux:Boot và mở nó một lần (xem mục 8).
+3. Cài đặt và chạy lần đầu
+Tải loader từ repo rồi chạy:
+curl -fsSL -o loader.sh https://raw.githubusercontent.com/QT305/roblox-rejoin/main/loader.sh && bash loader.sh
+Loader sẽ hỏi chọn phiên bản. Bấm Enter để dùng lại lựa chọn lần trước.
+• 1 = VIP: đủ tính năng.
+• 2 = LITE: nhẹ hơn, chạy lâu mượt hơn.
+Lần đầu loader tự cài curl, git, nodejs, sqlite, termux-api, termux-boot, tải mã nguồn về rồi mở tool. Những lần sau chỉ cần gõ:
+loader
+Hoặc chọn thẳng phiên bản: loader 1 (VIP), loader 2 (LITE). Mỗi lần chạy loader tự cập nhật bản mới nhất từ repo, cấu hình của bạn được giữ nguyên. Khi tool mở lên, log cài đặt được xoá sạch, chỉ còn bảng Rejoin.
+VIP và LITE khác nhau thế nào
+Tính năng
+VIP
+LITE
+Run, Setup, Config, Prefix, Webhook, Cookie login
+Có
+Có
+Activity (đổi điểm mở app)
+Có
+Không
+Autoexec (script cho executor)
+Có
+Không
+World scan (lấy Place ID của map)
+Có
+Không
+Menu
+0–9
+0–6
+4. Bảng điều khiển chính
+Khung OVERVIEW ở đầu cho biết nhanh: đã cài config chưa (Not set up hoặc số package), prefix đang dùng, Webhook và Autoexec đang bật hay tắt, trạng thái tự chạy sau reboot, và dòng Users dạng số người đã cài • số người đang dùng.
+Gõ số rồi Enter để chọn:
+Số
+Mục
+Dùng để
+1
+Run Rejoin
+Chạy và theo dõi, tự rejoin
+2
+Setup
+Quét app Roblox, thêm tài khoản
+3
+Config
+Đổi game, thời gian kiểm tra, server riêng
+4
+Prefix
+Tên package Roblox
+5
+Activity
+Điểm mở app (mặc định hoặc tự đặt)
+6
+Webhook
+Báo cáo trạng thái lên Discord
+7
+Autoexec
+Quản lý script cho executor
+8
+World scan
+Lấy Place ID các map của một game
+9
+Cookie login
+Đăng nhập một app bằng cookie
+0 hoặc Q
+Exit
+Thoát
+5. Bắt đầu nhanh (4 bước)
+1.  Mở tool, chọn 2 Setup.
+2.  Chọn app muốn dùng (0 = tất cả, hoặc gõ nhiều số cách nhau bằng dấu cách). Tool tự lấy cookie, xác minh tài khoản, rồi cho chọn game.
+3.  Nhập thời gian kiểm tra (30–1200 giây). Xong sẽ báo CONFIGURED.
+4.  Quay lại menu, chọn 1 Run Rejoin, chọn app cần chạy.
+Từ giờ tool tự lo phần còn lại.
+6. Chi tiết từng mục
+1 — Run Rejoin
+Chọn 0 để chạy tất cả, hoặc chọn từng app. Trước khi chạy, tool hỏi thêm:
+• Auto rejoin every X minutes: rejoin định kỳ cho mới. Nhập 0 để tắt, tối đa 1440 phút.
+• Join low-population servers: quét server theo Place ID và vào server vắng nhất. Chỉ hỏi khi có app không dùng server riêng.
+Sau đó màn hình LIVE tự làm mới mỗi 10 giây gồm:
+• OVERVIEW: CPU, RAM, thời gian chạy (UP), tổng số lần rejoin (↻), số lỗi, và x/y in game.
+• INSTANCES: mỗi app hai dòng. Dòng trên là tên package, tài khoản (che bớt), ↻ số lần rejoin và đếm ngược tới lần kiểm tra kế tiếp (hiện launching khi đang mở game). Dòng dưới là trạng thái và ghi chú.
+• LOG: các sự kiện gần nhất (rejoin, đổi trạng thái, lỗi).
+Phím tắt
+• R: kiểm tra ngay (bấm liên tục dưới 5 giây sẽ bị bỏ qua để tránh bị Roblox chặn).
+• Q hai lần trong 3 giây: dừng tool. Bấm một lần chỉ hiện nhắc, tránh lỡ tay trên bàn phím điện thoại.
+• Ctrl+C: dừng ngay.
+Ý nghĩa trạng thái
+Trạng thái
+Nghĩa
+Tool làm gì
+Online [+]
+Đang ở đúng game
+Không làm gì
+In game
+Đang trong game nhưng Roblox không trả Place ID để so sánh map
+Coi như ổn
+Joining
+Vừa mở, game đang tải
+Chờ, không rejoin trong khoảng 60 giây đầu
+Offline / Not online / Online, not in game / Unknown
+Không ở trong game
+Mở lại game
+Wrong map
+Đang ở game nhưng sai map
+Vào lại đúng map
+Auto rejoin
+Tới giờ rejoin định kỳ
+Đóng và mở lại
+Launch failed
+Mở game không thành công
+Thử lại ở lần kiểm tra sau
+Lỗi mạng hoặc lỗi xác thực khi kiểm tra không làm tool đóng app, vì chúng không cho biết bạn có đang trong game hay không. Nếu Roblox báo quá nhiều yêu cầu (429), tool tự chờ khoảng 90 giây.
+Cách tool đóng app (kill) an toàn
+• Chỉ đóng app nào cần rejoin, app khác đang ổn thì để nguyên.
+• Chỉ đóng khi app đang thực sự chạy, rồi chờ nó tắt hẳn mới mở lại.
+• Cùng một app không bị đóng lần hai trong vòng 4 phút. Các lần đóng cách nhau ít nhất 10 giây.
+• Không bao giờ đóng Termux hay app hệ thống.
+• App bị đóng và app được mở lại luôn là cùng một package.
+2 — Setup
+Quét các app Roblox theo prefix (mục 4), lấy cookie từ app, xác minh tài khoản rồi cho chọn game:
+• Chọn một game trong danh sách game gần đây của tài khoản, hoặc chọn Game ID / Server link để nhập Place ID hoặc dán link server riêng.
+• Nhập thời gian kiểm tra từ 30 đến 1200 giây. Không cho đặt thấp hơn 30 giây vì quét quá dày dễ khiến Roblox thu hồi phiên đăng nhập.
+• Nếu app chưa đăng nhập, tool hỏi có muốn đăng nhập bằng cookie ngay không.
+• App nào lỗi sẽ bị bỏ qua và liệt kê cuối cùng, các app còn lại vẫn được lưu.
+3 — Config
+Chọn một tài khoản (hoặc 0 để sửa tất cả), rồi chọn:
+1.  Change game: chọn game khác hoặc nhập Place ID mới.
+2.  Change interval: đổi thời gian kiểm tra (30–1200 giây).
+3.  Change VIP server: dán link server riêng mới. Phải là link có mã VIP, link game thường sẽ bị từ chối.
+4.  Delete config: xoá tài khoản khỏi danh sách (có hỏi xác nhận).
+5.  Keep: giữ nguyên.
+Tool bắt buộc phải có config trước. Chưa có thì mục này nhắc chạy Setup.
+4 — Prefix
+Tên package Roblox mà tool dùng để tìm app. Mặc định là com.roblox. Nếu bạn dùng bản clone thì đổi sang prefix tương ứng, ví dụ com.robloxclone. Chỉ dùng chữ, số, _ và .. Có tuỳ chọn Reset to default để về com.roblox.
+Nếu Setup báo NOT FOUND, kiểm tra lại prefix ở đây trước tiên.
+5 — Activity (chỉ VIP)
+Điểm vào dùng để mở Roblox, mặc định là com.roblox.client.ActivityProtocolLaunch. Chỉ đổi khi client Roblox của bạn dùng tên activity khác. Phải nhập tên class đầy đủ, không có / hay dấu cách. Có tuỳ chọn reset về mặc định.
+6 — Webhook
+Gửi báo cáo trạng thái định kỳ lên kênh Discord.
+1.  Tạo webhook trong kênh Discord, copy URL (dạng https://discord.com/api/webhooks/ID/TOKEN).
+2.  Vào mục 6, chọn Create webhook, dán URL.
+3.  Nhập chu kỳ báo cáo từ 5 đến 180 phút.
+Sau đó có thể sửa URL hoặc chu kỳ, bật/tắt hoặc xoá webhook. URL luôn được ẩn khi hiển thị.
+7 — Autoexec (chỉ VIP)
+Ghi sẵn script vào thư mục autoexec của executor để mỗi lần vào game script tự chạy. Hỗ trợ Delta, Ronix, Codex, Arceus X.
+1.  Chọn executor.
+2.  Soạn script: tool mở nano. Nếu không có nano, gõ script rồi gõ EXIT trên một dòng mới để kết thúc.
+3.  Xem lại bản xem trước rồi xác nhận lưu.
+Tool cần quyền truy cập bộ nhớ để ghi file. Trong lúc chạy, nếu file script trong executor bị đổi khác với bản đã lưu, tool tự khôi phục lại.
+8 — World scan (chỉ VIP)
+Một game có nhiều map, mỗi map một Place ID. Mục này giúp lấy ra danh sách đó.
+1.  Nhập Place ID, link game hoặc tên game.
+2.  Nếu có nhiều kết quả, chọn đúng game.
+3.  Tool liệt kê các map kèm Place ID (map chính được đánh dấu main map).
+4.  Copy Place ID cần dùng rồi dán vào Setup hoặc Config ở ô Game ID / Server link.
+Để trống rồi Enter để thoát.
+9 — Cookie login
+Đăng nhập một app Roblox bằng cookie .ROBLOSECURITY (bắt đầu bằng _|WARNING:-DO-NOT-SHARE-THIS).
+1.  Chọn app cần đăng nhập (0 = tất cả).
+2.  Dán cookie, hoặc dán dạng tk:mk:cookie. Có thể chọn một file chứa cookie, tool liệt kê file gợi ý hoặc bạn tự gõ đường dẫn.
+3.  Tool kiểm tra cookie. Nếu hợp lệ nó đóng app, ghi cookie vào rồi báo đăng nhập xong. Hãy mở Roblox để kiểm tra.
+4.  Dùng file cookie xong, tool hỏi có xoá file đó luôn không. Nên xoá.
+Cookie được gõ ẩn, không lưu và không ghi log.
+7. Cách đọc số liệu Users
+Dòng Users 1234 • 56 trên bảng chính nghĩa là: 1234 máy đã cài, 56 máy đang dùng. "Đang dùng" tính theo máy có tool mở trong vài phút gần đây, nên có cả máy của bạn. Số này chỉ là số đếm ẩn danh, không gồm tài khoản hay cookie. Số cập nhật mỗi lần menu được vẽ lại, nếu mất mạng sẽ hiện - • -.
+8. Tự chạy lại sau khi khởi động lại máy
+Khi máy reboot, tool có thể tự mở Termux và chạy lại đúng các app và tuỳ chọn của lần chạy thủ công gần nhất, bỏ qua menu. Điều kiện:
+• Máy đã root.
+• Đã cài Termux:Boot và mở nó ít nhất một lần.
+• Đã chạy Run Rejoin thủ công ít nhất một lần.
+Lệnh liên quan:
+• loader 1 --boot-status: xem lần khởi động gần nhất đã đến bước nào.
+• loader 1 --autostart-off: tắt tự chạy.
+• loader 1 --autostart-on: bật lại.
+Cũng có thể tắt tạm bằng biến môi trường REJOIN_NO_AUTOSTART=1.
+9. Tuỳ chỉnh bằng biến môi trường
+Đặt trước lệnh chạy, ví dụ REJOIN_NO_KILL=1 loader 1.
+Biến
+Tác dụng
+REJOIN_NO_KILL=1
+Không đóng app trước khi rejoin. Dùng khi hay bị đăng xuất, vì đóng đúng lúc app đang ghi cookie có thể làm hỏng cookie
+REJOIN_JOIN_GRACE_SEC=<giây>
+Thời gian chờ sau khi mở game, mặc định 60. Máy chậm bị rejoin liên tục thì tăng lên, ví dụ 120
+REJOIN_NO_ANIM=1
+Tắt hiệu ứng mở đầu
+REJOIN_NO_AUTOSTART=1
+Tắt tự chạy sau reboot
+10. Xử lý sự cố
+Gặp phải
+Cách xử lý
+Setup báo NOT FOUND
+Kiểm tra Prefix ở mục 4, và chắc chắn app Roblox đã được cài
+Không lấy được cookie
+Mở app Roblox và đăng nhập ít nhất một lần. Kiểm tra root bằng su -c id. Hoặc dùng mục 9 để đăng nhập bằng cookie
+Báo sqlite3 not found
+Chạy pkg install sqlite
+Không cài được nodejs hoặc node bị lỗi
+Chạy pkg upgrade -y. Nếu vẫn lỗi chạy termux-change-repo rồi pkg upgrade -y
+Bị đăng xuất liên tục
+Chạy với REJOIN_NO_KILL=1
+Rejoin liên tục dù game đang tải
+Tăng REJOIN_JOIN_GRACE_SEC (mục 9) và tăng thời gian kiểm tra
+Trạng thái Wrong map mãi
+Place ID trong config chưa đúng. Dùng World scan (mục 8) lấy đúng Place ID rồi sửa ở Config
+Không tự chạy sau reboot
+Chạy loader 1 --boot-status xem dừng ở bước nào. Kiểm tra Termux:Boot đã cài và đã mở một lần
+Màn hình monitor bị lặp dòng REJOIN
+Chạy loader để cập nhật bản mới nhất
+Mạng yếu, bảng hiện - • - ở Users
+Bình thường, tool vẫn chạy. Số sẽ hiện lại khi có mạng
+11. Lưu ý quan trọng
+• Cookie là chìa khoá tài khoản. Không gửi cho ai, không đăng lên mạng.
+• Đừng đặt thời gian kiểm tra quá thấp. Tối thiểu của tool là 30 giây, nhiều app cùng lúc thì nên đặt cao hơn để tránh bị giới hạn yêu cầu.
+• Chạy quá nhiều app có thể làm Android hết RAM và tự đóng hàng loạt app (kể cả Termux). Theo dõi dòng RAM trong khung OVERVIEW.
+• Cấu hình được lưu trong thư mục ~/.roblox-rejoin, cập nhật tool không làm mất.
+• Dừng tool đúng cách bằng Q hai lần hoặc Ctrl+C để nhả khoá giữ máy thức.
