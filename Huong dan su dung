@@ -17,10 +17,7 @@ Các mục còn lại
 • 4 Prefix: tên package Roblox cần quét (mặc định com.roblox; bản clone thì đổi theo tên của nó vd:clone zam thì đặt"zam",noka thì đặt"free",...).
 • 5 Activity: activity dùng để mở game, cứ để mặc định nếu không cần.
 • 6 Webhook: báo cáo trạng thái về Discord.
-• 7 Autoexec: ghi script vào executor (Delta, Ronix, Codex, Arceus X).
-• 8 World scan: tìm Place ID của map.
+• 7 Autoexec: ghi script vào executor (Delta, Ronix, Codex, Arceus X)
+• 8 World scan: tìm Place ID của game.
 • 9 Cookie login: đăng nhập một hoặc nhiều package bằng cookie.
 
-Lưu ý
-
-• Máy khởi động lại thì tool tự chạy lại phiên gần nhất. Cho Termux quyền "Hiển thị trên các ứng dụng khác" để nó tự mở cửa sổ.
